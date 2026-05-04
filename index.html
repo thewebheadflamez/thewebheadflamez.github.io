@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Bugle Reviews</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="images/daily-bugle-logo.png" class="logo" alt="Daily Bugle Logo">
+
+        <div class="title-section">
+            <h1>The Daily Bugle Reviews</h1>
+        </div>
+    </div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('movies')">Movies</button>
+        <button onclick="showPage('recommendations')">Recommendations</button>
+    </nav>
+
+    <div id="authBox">
+        <input type="text" id="usernameInput" placeholder="Enter username">
+        <button onclick="login()">Login</button>
+        <button onclick="logout()">Logout</button>
+        <p id="loginStatus">Not logged in</p>
+    </div>
+</header>
+
+<main>
+
+    <section id="home" class="page">
+    <div class="hero">
+        <div class="hero-text">
+            <h2>Welcome to The Daily Bugle Reviews</h2>
+            <p>
+                Your one stop for discovering movies, rating your favorites, writing reviews, and seeing what other fans think!
+            </p>
+            <button onclick="showPage('movies')">Browse Movies</button>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Review Films</h3>
+            <p>Share your thoughts and rate movies from 1 to 5 stars.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Find Favorites</h3>
+            <p>Filter movies by genre and sort them by rating.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Get Recommendations</h3>
+            <p>See recommended movies based on top-rated reviews.</p>
+        </div>
+    </div>
+</section>
+
+    <section id="movies" class="page hidden">
+        <h2>Movie List</h2>
+
+        <div class="filters">
+            <select id="genreFilter" onchange="displayMovies()">
+                <option value="All">All Genres</option>
+                <option value="Action">Action</option>
+                <option value="Drama">Drama</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Horror">Horror</option>
+            </select>
+
+            <select id="ratingSort" onchange="displayMovies()">
+                <option value="none">Sort By</option>
+                <option value="high">Highest Rating</option>
+                <option value="low">Lowest Rating</option>
+            </select>
+        </div>
+
+        <div id="movieList"></div>
+    </section>
+
+    <section id="movieDetails" class="page hidden">
+        <button onclick="showPage('movies')">Back to Movies</button>
+
+        <div id="detailsContent"></div>
+
+        <h3>Add a Review</h3>
+
+        <div class="review-form">
+            <textarea id="reviewText" placeholder="Write your review..."></textarea>
+
+            <select id="reviewRating">
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+            </select>
+
+            <button onclick="addReview()">Submit Review</button>
+        </div>
+
+        <h3>User Reviews</h3>
+        <div id="reviewList"></div>
+    </section>
+
+    <section id="recommendations" class="page hidden">
+        <h2>Recommended Movies</h2>
+        <p>
+            Recommendations are based on the highest average ratings and your liked genres.
+        </p>
+
+        <div id="recommendationList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <img src="images/daily-bugle-logo.png" class="footer-logo" alt="Daily Bugle Logo">
+    <p>The Daily Bugle Reviews &copy; 2026</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
